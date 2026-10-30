@@ -1,0 +1,112 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { calcularNominas, escalaIRPF, reduccionTrabajo, tipoRetencionIRPF, r2 } from "../src/calc.js";
+import { perfilPorDefecto } from "../src/data.js";
+
+const base = () => {
+  const p = perfilPorDefecto();
+  p.supuestos.incrementoConvenio = 0; // tablas 2026 tal cual
+  p.supuestos.garantiaSMI = false;
+  p.supuestos.smi14 = 1221;
+  return p;
+};
+
+test("escala de retención: ejemplo del algoritmo AEAT (base 24.000 → 5.365,50)", () => {
+  assert.equal(r2(escalaIRPF(24000)), 5365.5);
+  assert.equal(r2(escalaIRPF(5550)), 1054.5);
+});
+
+test("reducción por rendimientos del trabajo", () => {
+  assert.equal(reduccionTrabajo(10000), 7302);
+  assert.equal(reduccionTrabajo(16026), r2(7302 - 1.75 * (16026 - 14852)));
+  assert.equal(reduccionTrabajo(25000), 0);
+});
+
+test("sin retención por debajo del límite excluyente (15.876 €, soltero sin hijos)", () => {
+  const r = tipoRetencionIRPF({ retrib: 15000, cot: 970 });
+  assert.equal(r.tipo, 0);
+});
+
+test("teleoperador nivel 10, tablas 2026, pagas en junio/diciembre", () => {
+  const r = calcularNominas(base());
+  assert.equal(r.t27.salarioAnual, 17139.58);
+  assert.equal(r.meses[0].lineas.salarioBase, r2(17139.58 / 14)); // 1.224,26
+  assert.equal(r.meses[5].lineas.pagaExtra, r2(17139.58 / 14));
+  // La paga de diciembre absorbe los céntimos de redondeo
+  assert.ok(Math.abs(r.meses[11].lineas.pagaExtra - r2(17139.58 / 14)) < 0.1);
+  // Devengado anual = salario anual (sin variables), exacto
+  assert.equal(r.anual.devengado, 17139.58);
+  // IRPF: ≈ 3,1 % con el límite del 43 %
+  assert.ok(r.tipoIRPF > 2.5 && r.tipoIRPF < 4);
+  // líquido = devengado − SS − IRPF
+  for (const m of r.meses) assert.equal(m.liquido, r2(m.totalDevengado - m.totalSS - m.irpf));
+});
+
+test("pagas prorrateadas: 12 nóminas iguales", () => {
+  const p = base();
+  p.pagasProrrateadas = true;
+  const r = calcularNominas(p);
+  assert.equal(r.meses[0].lineas.salarioBase, r2(17139.58 / 12));
+  assert.equal(r.meses[5].lineas.pagaExtra, 0);
+  assert.equal(r.meses[0].liquido, r.meses[7].liquido);
+  assert.equal(r.anual.devengado, 17139.58);
+});
+
+test("MEI 2027 del trabajador: 0,17 % sobre la base de contingencias comunes", () => {
+  const r = calcularNominas(base());
+  const m = r.meses[1];
+  assert.equal(m.ss.mei, r2((m.baseCC * 0.17) / 100));
+  assert.equal(m.ss.cc, r2((m.baseCC * 4.7) / 100));
+});
+
+test("garantía SMI sube el nivel 10 cuando la tabla queda por debajo", () => {
+  const p = base();
+  p.supuestos.smi14 = 1300; // 18.200 €/año > 17.139,58
+  p.supuestos.garantiaSMI = true;
+  const r = calcularNominas(p);
+  assert.equal(r.t27.garantiaSMIAplicada, true);
+  assert.equal(r.t27.salarioAnual, 18200);
+});
+
+test("jornada parcial de 30 h proporcional (17.139,58 × 30/39 = 13.184,29)", () => {
+  const p = base();
+  p.horasSemana = 30;
+  const r = calcularNominas(p);
+  assert.equal(r.t27.salarioAnual, 13184.29);
+});
+
+test("recargos y pluses variables se devengan y cotizan", () => {
+  const p = base();
+  p.meses[2].domingos = 2;
+  p.meses[2].nocturnas = 10;
+  p.meses[2].diasTransporte = 4;
+  p.meses[2].diasTeletrabajo = 5;
+  p.meses[2].heDiurna = 3;
+  const r = calcularNominas(p);
+  const l = r.meses[2].lineas;
+  assert.equal(l.domingos, r2(15.33 * 2));
+  assert.equal(l.nocturnidad, 19.6);
+  assert.equal(l.transporte, r2(6.56 * 4));
+  assert.equal(l.teletrabajo, 6.7);
+  assert.equal(l.horasExtra, r2(3 * r2(r.t27.horaOrdinaria * 1.25)));
+  assert.ok(r.meses[2].ss.heCC > 0);
+});
+
+test("alta a mitad de año: pagas extra proporcionales y meses inactivos a cero", () => {
+  const p = base();
+  p.mesInicio = 4; // abril
+  const r = calcularNominas(p);
+  assert.equal(r.meses[0].activo, false);
+  assert.equal(r.meses[0].liquido, 0);
+  // Primer semestre: abril–junio = 3 de 6 meses
+  assert.equal(r.meses[5].lineas.pagaExtra, r2((17139.58 / 14) * 3 / 6));
+  assert.equal(r.meses[11].lineas.pagaExtra, r2(17139.58 / 14));
+});
+
+test("tipo IRPF manual sustituye al calculado", () => {
+  const p = base();
+  p.tipoIrpfManual = "10";
+  const r = calcularNominas(p);
+  assert.equal(r.tipoIRPF, 10);
+  assert.equal(r.meses[0].irpf, r2((r.meses[0].tributable * 10) / 100));
+});

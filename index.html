@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nómina 2027 · Convenio Contact Center</title>
+  <meta name="description" content="Simulador de las nóminas mensuales previstas para 2027 bajo el convenio colectivo estatal de Contact Center (España).">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%230b6e6e%27/%3E%3Ctext x=%2716%27 y=%2722%27 font-size=%2716%27 font-weight=%27700%27 text-anchor=%27middle%27 fill=%27white%27 font-family=%27sans-serif%27%3E27%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#resultados" onclick="document.getElementById('resultados').focus();return false;">Saltar a resultados</a>
+
+  <header class="top">
+    <div class="top-in">
+      <div>
+        <h1>Nómina 2027</h1>
+        <p class="sub">Convenio colectivo estatal de Contact Center · simulación orientativa</p>
+      </div>
+      <p class="flag" role="note"><strong>Previsión.</strong> El convenio vence el 31-12-2026 y las tablas de 2027 aún no existen: se calculan con una subida que puedes cambiar en <button class="linklike" type="button" data-goto="supuestos">Supuestos</button>.</p>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- ===== Perfil ===== -->
+    <aside class="panel" aria-label="Datos del trabajador">
+      <form id="form" autocomplete="off" onsubmit="return false;">
+        <fieldset>
+          <legend>Puesto y jornada</legend>
+          <label class="f">Nivel del convenio
+            <select data-k="nivel" data-type="int" id="f-nivel"></select>
+          </label>
+          <div class="row2">
+            <label class="f">Horas por semana
+              <input type="number" data-k="horasSemana" data-type="num" min="1" max="39" step="0.5" inputmode="decimal">
+              <span class="hint">39 h = jornada completa</span>
+            </label>
+            <label class="f">Otros fijos (€/mes)
+              <input type="number" data-k="otrosFijos" data-type="num" min="0" step="1" inputmode="decimal">
+              <span class="hint">Mejora voluntaria, etc.</span>
+            </label>
+          </div>
+          <label class="chk"><input type="checkbox" data-k="idioma" data-type="bool"> Plus de idiomas</label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Contrato y pagas</legend>
+          <label class="f">Tipo de contrato
+            <select data-k="contrato" data-type="str">
+              <option value="indefinido">Indefinido</option>
+              <option value="temporal">Temporal</option>
+            </select>
+          </label>
+          <label class="f">Pagas extra
+            <select data-k="pagasProrrateadas" data-type="bool-sel">
+              <option value="false">Junio y diciembre (art. 47)</option>
+              <option value="true">Prorrateadas en 12 meses</option>
+            </select>
+          </label>
+          <div class="row2">
+            <label class="f">Alta en
+              <select data-k="mesInicio" data-type="int" class="sel-mes"></select>
+            </label>
+            <label class="f">Baja en
+              <select data-k="mesFin" data-type="int" class="sel-mes"></select>
+            </label>
+          </div>
+          <label class="f">Grupo de cotización
+            <select data-k="grupoCot" data-type="int">
+              <option value="1">1 · Ingenieros y licenciados</option>
+              <option value="2">2 · Ing. técnicos y peritos</option>
+              <option value="3">3 · Jefes administrativos</option>
+              <option value="4">4 · Ayudantes no titulados</option>
+              <option value="5">5 · Oficiales administrativos</option>
+              <option value="6">6 · Subalternos</option>
+              <option value="7">7 · Auxiliares administrativos</option>
+            </select>
+            <span class="hint">Orientativo: consulta tu contrato.</span>
+          </label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Situación personal (IRPF)</legend>
+          <label class="f">Situación familiar
+            <select data-k="situacionFamiliar" data-type="int">
+              <option value="3">Otras (soltero/a, o cónyuge con rentas)</option>
+              <option value="2">Casado/a, cónyuge sin rentas &gt; 1.500 €</option>
+              <option value="1">Monoparental con hijos</option>
+            </select>
+          </label>
+          <div class="row2">
+            <label class="f">Hijos &lt; 25 años
+              <input type="number" data-k="hijos" data-type="int" min="0" max="8" step="1" inputmode="numeric">
+            </label>
+            <label class="f">De ellos, &lt; 3 años
+              <input type="number" data-k="hijosMenores3" data-type="int" min="0" max="8" step="1" inputmode="numeric">
+            </label>
+          </div>
+          <label class="f">Discapacidad propia
+            <select data-k="discapacidad" data-type="int">
+              <option value="0">Ninguna</option>
+              <option value="33">Del 33 % al 64 %</option>
+              <option value="65">65 % o más</option>
+            </select>
+          </label>
+          <label class="f">Tipo IRPF fijo (opcional, %)
+            <input type="number" data-k="tipoIrpfManual" data-type="optnum" min="0" max="47" step="0.01" inputmode="decimal" placeholder="Automático">
+            <span class="hint">Si tu empresa te aplica un tipo concreto.</span>
+          </label>
+          <label class="f">Vacaciones de 2026 a cobrar en enero (€)
+            <input type="number" data-k="vacaciones2026" data-type="num" min="0" step="1" inputmode="decimal">
+            <span class="hint">Art. 52: media de pluses variables ÷ 330 × 32.</span>
+          </label>
+        </fieldset>
+
+        <button type="button" class="ghost" id="reset">Restablecer datos</button>
+      </form>
+    </aside>
+
+    <!-- ===== Resultados ===== -->
+    <section class="results" id="resultados" tabindex="-1" aria-label="Resultados">
+      <button type="button" class="ghost mobile-only" id="edit-data">Cambiar mis datos</button>
+      <div class="summary" id="summary" aria-live="polite"></div>
+
+      <div class="tabs" role="tablist" aria-label="Vistas">
+        <button role="tab" id="tab-resumen" aria-controls="p-resumen" aria-selected="true" data-tab="resumen">Resumen anual</button>
+        <button role="tab" id="tab-nomina" aria-controls="p-nomina" aria-selected="false" data-tab="nomina" tabindex="-1">Nómina mensual</button>
+        <button role="tab" id="tab-variables" aria-controls="p-variables" aria-selected="false" data-tab="variables" tabindex="-1">Variables por mes</button>
+        <button role="tab" id="tab-supuestos" aria-controls="p-supuestos" aria-selected="false" data-tab="supuestos" tabindex="-1">Supuestos</button>
+      </div>
+
+      <div class="tabpanel" id="p-resumen" role="tabpanel" aria-labelledby="tab-resumen">
+        <div class="chart-wrap">
+          <div class="legend" aria-hidden="true">
+            <span><i class="sw sw-net"></i>Líquido</span>
+            <span><i class="sw sw-irpf"></i>IRPF</span>
+            <span><i class="sw sw-ss"></i>Seguridad Social</span>
+          </div>
+          <div id="chart" role="img" aria-label="Gráfico de barras apiladas con el devengado mensual dividido en líquido, IRPF y Seguridad Social"></div>
+        </div>
+        <div class="tablewrap">
+          <table class="data" id="t-resumen">
+            <caption class="sr">Resumen mensual de 2027</caption>
+            <thead><tr><th scope="col">Mes</th><th scope="col" class="n">Devengado</th><th scope="col" class="n">S. Social</th><th scope="col" class="n">IRPF</th><th scope="col" class="n">Líquido</th><th scope="col" class="vercol"><span class="sr">Ver</span></th></tr></thead>
+            <tbody></tbody>
+            <tfoot></tfoot>
+          </table>
+        </div>
+        <div class="actions">
+          <button type="button" class="primary" id="csv">Descargar CSV</button>
+          <p class="hint" id="vac-note"></p>
+        </div>
+      </div>
+
+      <div class="tabpanel" id="p-nomina" role="tabpanel" aria-labelledby="tab-nomina" hidden>
+        <div class="chips" id="chips" role="group" aria-label="Mes de la nómina"></div>
+        <article class="payslip" id="payslip"></article>
+      </div>
+
+      <div class="tabpanel" id="p-variables" role="tabpanel" aria-labelledby="tab-variables" hidden>
+        <p class="lead">Indica lo que prevés trabajar cada mes. Todo está a cero por defecto, así que el resultado inicial es solo el salario de tabla. La columna "Todos" rellena los 12 meses.</p>
+        <div class="tablewrap">
+          <table class="grid" id="t-vars"></table>
+        </div>
+        <p class="hint" id="cal-note"></p>
+      </div>
+
+      <div class="tabpanel" id="p-supuestos" role="tabpanel" aria-labelledby="tab-supuestos" hidden>
+        <div class="two">
+          <div>
+            <h2>Hipótesis de 2027</h2>
+            <p class="lead">El art. 45 del convenio fija subidas solo hasta 2026. Para 2027 no hay tablas publicadas.</p>
+            <label class="f">Subida de las tablas 2027 (%)
+              <input type="number" data-s="incrementoConvenio" min="0" max="15" step="0.1" inputmode="decimal">
+            </label>
+            <div class="presets" id="presets" role="group" aria-label="Escenarios de subida">
+              <button type="button" data-inc="0">0 % · tablas 2026</button>
+              <button type="button" data-inc="2.5">2,5 %</button>
+              <button type="button" data-inc="3.5">3,5 % · tope fórmula 2026</button>
+              <button type="button" data-inc="4.5">4,5 %</button>
+            </div>
+            <label class="f">SMI 2027 (€/mes, 14 pagas)
+              <input type="number" data-s="smi14" min="1000" max="2000" step="1" inputmode="decimal">
+              <span class="hint">2026: 1.221 €. Sindicatos piden +7 %; aún no hay cifra oficial.</span>
+            </label>
+            <label class="chk"><input type="checkbox" data-s="garantiaSMI"> Subir la tabla si queda por debajo del SMI</label>
+            <label class="f">Base máxima de cotización 2027 (€/mes)
+              <input type="number" data-s="baseMaxima" min="3000" max="9000" step="0.1" inputmode="decimal">
+              <span class="hint">2026: 5.101,20 €. Sin actualizar.</span>
+            </label>
+          </div>
+          <div>
+            <h2>Parámetros aplicados</h2>
+            <dl class="params" id="params"></dl>
+          </div>
+        </div>
+        <h2>Tablas salariales por nivel</h2>
+        <div class="tablewrap"><table class="data" id="t-tablas"></table></div>
+        <h2>Fuentes y límites</h2>
+        <ul class="sources">
+          <li><a href="https://www.boe.es/buscar/doc.php?id=BOE-A-2026-5300" target="_blank" rel="noopener">Tablas salariales 2026 del convenio (BOE-A-2026-5300)</a></li>
+          <li><a href="https://www.ccoo-servicios.es/archivos/Convenio-Contact-Center-2020-2026-Ok-20230314.pdf" target="_blank" rel="noopener">Texto del convenio 2020-2026: jornada, pagas, pluses, horas extra, vacaciones</a></li>
+          <li><a href="https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296" target="_blank" rel="noopener">Bases y tipos de cotización 2026 (Orden PJC/297/2026)</a></li>
+          <li><a href="https://www3.agenciatributaria.gob.es/static_files/Sede/Programas_ayuda/Retenciones/2026/Algoritmo%20Retenciones-2026_10sept.pdf" target="_blank" rel="noopener">Algoritmo de retenciones IRPF 2026 (AEAT)</a></li>
+          <li><a href="https://www.boe.es/buscar/doc.php?id=BOE-A-2026-21254" target="_blank" rel="noopener">Fiestas laborales 2027 (BOE-A-2026-21254)</a></li>
+        </ul>
+        <p class="hint">No incluye incapacidad temporal, cuota de solidaridad, retribución en especie, ni regularizaciones de IRPF. Es una herramienta de estimación, no una nómina oficial.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Estimación sin valor contractual. Revisa tu contrato y tu convenio vigente.</p>
+  </footer>
+
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>

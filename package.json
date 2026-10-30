@@ -1,0 +1,12 @@
+{
+  "name": "previsto-nomina-2027",
+  "version": "1.0.0",
+  "description": "Simulador de nóminas mensuales previstas para 2027 bajo el convenio colectivo estatal de Contact Center (España).",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "python3 -m http.server 8080",
+    "test": "node --test tests/"
+  },
+  "license": "MIT"
+}
