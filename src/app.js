@@ -4,7 +4,6 @@ import {
 } from "./data.js";
 import { calcularNominas, r2 } from "./calc.js";
 
-const STORAGE_KEY = "previsto-nomina-2027:v1";
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 
@@ -15,23 +14,7 @@ const pct = (n) => `${nf.format(n)}\u00a0%`;
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
 // ---------- Estado ----------
-function cargar() {
-  const base = perfilPorDefecto();
-  try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (!raw) return base;
-    const saved = JSON.parse(raw);
-    const merged = { ...base, ...saved, supuestos: { ...base.supuestos, ...(saved.supuestos || {}) } };
-    merged.meses = base.meses.map((m, i) => ({ ...m, ...((saved.meses || [])[i] || {}) }));
-    return merged;
-  } catch {
-    return base; // almacenamiento no disponible (p. ej. iframe aislado)
-  }
-}
-function guardar() {
-  try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch { /* sin persistencia */ }
-}
-let state = cargar();
+let state = perfilPorDefecto();
 let mesSel = 0;
 let resultado = null;
 
@@ -72,7 +55,7 @@ function leer(el) {
 let pendiente = 0;
 function programar() {
   cancelAnimationFrame(pendiente);
-  pendiente = requestAnimationFrame(() => { recalcular(); guardar(); });
+  pendiente = requestAnimationFrame(() => { recalcular(); });
 }
 
 function bindForm() {
@@ -106,7 +89,6 @@ function bindForm() {
     syncForm();
     buildGrid();
     recalcular();
-    guardar();
   });
   $("#csv").addEventListener("click", descargarCSV);
 }

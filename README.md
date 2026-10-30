@@ -10,7 +10,7 @@ Es una herramienta orientativa: no sustituye a una nómina real ni a tu contrato
 - Permite elegir nivel (1 a 10), jornada, pagas extra (junio y diciembre, o prorrateadas), tipo de contrato, alta y baja dentro del año, y situación personal para el IRPF.
 - Permite indicar por mes domingos y festivos trabajados, horas nocturnas, horas extra, transporte, teletrabajo e incentivos. Muestra los domingos y festivos de cada mes (Andalucía) como referencia.
 - Gráfico anual, detalle de cada nómina y exportación a CSV.
-- Los datos se guardan en el navegador (si el navegador lo permite).
+- Los datos viven solo en la página: al recargar vuelven a los valores por defecto. Usa la exportación a CSV para conservar el resultado.
 
 ## Cómo ejecutarla
 
