@@ -53,13 +53,11 @@ export const SS = {
   desempleoTemporal: 1.6,
   formacionProfesional: 0.1,
   horasExtra: 4.7,
-  // Bases 2026 (Orden PJC/297/2026). Las de 2027 se estiman en calc.js a partir del SMI.
+  // Bases 2026 (Orden PJC/297/2026). Las mínimas 2027 se actualizan por RDL 46/2026; el tope máximo se incorpora como supuesto vigente 2027.
   baseMaxima2026: 5101.2,
   basesMinimas2026: { 1: 1989.3, 2: 1649.7, 3: 1435.2, 4: 1424.4, 5: 1424.4, 6: 1424.4, 7: 1424.4 },
   smi2026Mensual14: 1221,
   ipremMensual: 600,
-  // Porcentaje del IPREM mensual por debajo del cual el plus de transporte no cotiza.
-  transporteExentoPctIprem: 20,
 };
 
 // Retenciones IRPF — algoritmo de la AEAT para rendimientos del trabajo (ejercicio 2026,
@@ -150,9 +148,9 @@ export function perfilPorDefecto() {
     tipoIrpfManual: "",
     supuestos: {
       incrementoConvenio: 3.5,
-      smi14: 1264,
+      smi14: 1286,
       garantiaSMI: true,
-      baseMaxima: 5101.2,
+      baseMaxima: 5340.96,
     },
     meses: Array.from({ length: 12 }, mesVacio),
   };
