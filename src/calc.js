@@ -225,6 +225,7 @@ export function calcularNominas(p) {
     hijos: num(p.hijos),
     hijosMenores3: num(p.hijosMenores3),
     discapacidad: num(p.discapacidad),
+    otrasRentas: num(p.otrasRentas),
     temporalMenorAnio: p.contrato === "temporal" && mesesActivos < 12,
   });
   const tipoIRPF = manual ? clamp(Number(p.tipoIrpfManual), 0, 47) : calcIrpf.tipo;
