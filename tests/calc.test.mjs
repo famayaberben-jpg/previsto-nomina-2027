@@ -121,6 +121,16 @@ test("transporte y compensación de teletrabajo se incluyen en las bases y en la
 });
 
 
+test("la compensación de teletrabajo se suma una sola vez al devengado", () => {
+  const p = base();
+  p.meses[0].diasTeletrabajo = 10;
+  const r = calcularNominas(p);
+  const m = r.meses[0];
+  assert.equal(m.totalDevengado, m.tributable);
+  assert.equal(m.totalDevengado, r2(m.lineas.salarioBase + m.lineas.teletrabajo));
+  assert.equal(r.anual.devengado, r.anual.tributable);
+});
+
 test("base mínima de cotización proporcional en jornada parcial", () => {
   const p = base();
   p.horasSemana = 30;
