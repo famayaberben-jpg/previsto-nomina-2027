@@ -27,8 +27,10 @@ test("sin retención por debajo del límite excluyente (15.876 €, soltero sin 
   assert.equal(r.tipo, 0);
 });
 
-test("teleoperador nivel 10, tablas 2026, pagas en junio/diciembre", () => {
-  const r = calcularNominas(base());
+test("teleoperador nivel 10, tablas 2026, pagas en junio/diciembre (modo alternativo)", () => {
+  const p = base();
+  p.pagasProrrateadas = false;
+  const r = calcularNominas(p);
   assert.equal(r.t27.salarioAnual, 17139.58);
   assert.equal(r.meses[0].lineas.salarioBase, r2(17139.58 / 14)); // 1.224,26
   assert.equal(r.meses[5].lineas.pagaExtra, r2(17139.58 / 14));
@@ -42,9 +44,9 @@ test("teleoperador nivel 10, tablas 2026, pagas en junio/diciembre", () => {
   for (const m of r.meses) assert.equal(m.liquido, r2(m.totalDevengado - m.totalSS - m.irpf));
 });
 
-test("pagas prorrateadas: 12 nóminas iguales", () => {
+test("12 pagas prorrateadas por defecto: salario anual dividido entre 12", () => {
   const p = base();
-  p.pagasProrrateadas = true;
+  assert.equal(p.pagasProrrateadas, true);
   const r = calcularNominas(p);
   assert.equal(r.meses[0].lineas.salarioBase, r2(17139.58 / 12));
   assert.equal(r.meses[5].lineas.pagaExtra, 0);
