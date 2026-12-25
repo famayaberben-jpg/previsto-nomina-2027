@@ -113,7 +113,7 @@ export const VARIABLES = [
   { key: "festivos", etiqueta: "Festivos normales trabajados", unidad: "días", paso: 1 },
   { key: "festivosEsp", etiqueta: "Festivos especiales trabajados", unidad: "días", paso: 1 },
   { key: "nocturnas", etiqueta: "Horas nocturnas (22:00–06:00)", unidad: "h", paso: 0.5 },
-  { key: "diasTransporte", etiqueta: "Días con plus de transporte", unidad: "días", paso: 1 },
+  { key: "diasTransporte", etiqueta: "Días con plus de transporte (entrada/salida 00:00–06:00)", unidad: "días", paso: 1 },
   { key: "diasTeletrabajo", etiqueta: "Días de teletrabajo", unidad: "días", paso: 1 },
   { key: "heDiurna", etiqueta: "Horas extra diurnas", unidad: "h", paso: 0.5 },
   { key: "heNoct", etiqueta: "Horas extra nocturnas", unidad: "h", paso: 0.5 },
