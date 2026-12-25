@@ -208,7 +208,8 @@ export function calcularNominas(p) {
       l.salarioBase + l.pagaExtra + l.idioma + l.otrosFijos + l.domingos + l.festivos + l.festivosEsp +
       l.nocturnidad + l.incentivos + l.vacaciones + l.horasExtra + l.transporte + l.teletrabajo,
     );
-    const totalDevengado = r2(tributable + l.teletrabajo);
+    // La compensación de teletrabajo ya está incluida en tributable; no sumarla dos veces.
+    const totalDevengado = tributable;
     meses.push({
       mes: m + 1, activo: true, lineas: l, baseCC, baseAT, ss, totalSS, tributable, totalDevengado,
       bases: {},
