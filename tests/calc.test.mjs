@@ -30,6 +30,7 @@ test("sin retención por debajo del límite excluyente (15.876 €, soltero sin 
 test("teleoperador nivel 10, tablas 2026, pagas en junio/diciembre (modo alternativo)", () => {
   const p = base();
   p.pagasProrrateadas = false;
+  p.otrasRentas = 6501; // evita aplicar la deducción 2027 en esta prueba del algoritmo general
   const r = calcularNominas(p);
   assert.equal(r.t27.salarioAnual, 17139.58);
   assert.equal(r.meses[0].lineas.salarioBase, r2(17139.58 / 14)); // 1.224,26
