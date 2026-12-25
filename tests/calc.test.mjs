@@ -123,8 +123,9 @@ test("transporte y compensación de teletrabajo se incluyen en las bases y en la
 test("base mínima de cotización proporcional en jornada parcial", () => {
   const p = base();
   p.horasSemana = 30;
+  p.supuestos.smi14 = 1286; // la base mínima 2027 supera el salario mensual de este nivel parcial
   const r = calcularNominas(p);
-  assert.ok(r.meses[0].baseCC >= r.baseMin * (30 / 39) - 0.01);
+  assert.equal(r.meses[0].baseCC, r2(r.baseMin * (30 / 39)));
 });
 
 test("la base AT/EP respeta el tope máximo aunque haya horas extra", () => {
