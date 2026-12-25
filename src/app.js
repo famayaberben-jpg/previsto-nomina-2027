@@ -329,7 +329,8 @@ function renderSupuestos(r) {
     ["Base mínima / máxima de cotización", `${nf.format(r.baseMin)} / ${nf.format(r.baseMax)} €`],
     ["Cotización trabajador (CC + MEI)", `${nf.format(SS.contingenciasComunes)} % + ${nf.format(SS.mei2027)} %`],
     ["Desempleo + formación profesional", `${nf.format(r.desempleoPct)} % + ${nf.format(SS.formacionProfesional)} %`],
-    ["Tipo IRPF calculado", pct(r.tipoIRPFCalculado)],\n    ["Deducción IRPF trabajo 2027 aplicada", eur(r.irpfDetalle.deduccionTrabajo2027 || 0)],
+    ["Tipo IRPF calculado", pct(r.tipoIRPFCalculado)],
+    ["Deducción IRPF trabajo 2027 aplicada", eur(r.irpfDetalle.deduccionTrabajo2027 || 0)],
   ];
   $("#params").innerHTML = rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("");
 
