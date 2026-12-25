@@ -68,7 +68,14 @@ export function tipoRetencionIRPF({ retrib, cot, situacion = 3, hijos = 0, hijos
 
   const cuota1 = escalaIRPF(base);
   const cuota2 = escalaIRPF(minPerFam);
-  let cuota = cuota1 > cuota2 ? cuota1 - cuota2 : 0;\n  // Deducción 2027 (DA 61.ª LIRPF y art. 85.3 RIRPF, RDL 38/2026).\n  // Se presupone elegibilidad si las otras rentas no exentas no superan 6.500 €.\n  let deduccionTrabajo2027 = 0;\n  if (retrib < 23171.89 && num(otrasRentas) <= 6500) {\n    deduccionTrabajo2027 = retrib <= 18004 ? 1033.58 : Math.max(0, 1033.58 - 0.2 * (retrib - 18004));\n    cuota = Math.max(0, cuota - deduccionTrabajo2027);\n  }
+  let cuota = cuota1 > cuota2 ? cuota1 - cuota2 : 0;
+  // Deducción 2027 (DA 61.ª LIRPF y art. 85.3 RIRPF, RDL 38/2026).
+  // Se presupone elegibilidad si las otras rentas no exentas no superan 6.500 €.
+  let deduccionTrabajo2027 = 0;
+  if (retrib < 23171.89 && num(otrasRentas) <= 6500) {
+    deduccionTrabajo2027 = retrib <= 18004 ? 1033.58 : Math.max(0, 1033.58 - 0.2 * (retrib - 18004));
+    cuota = Math.max(0, cuota - deduccionTrabajo2027);
+  }
   if (retrib <= 35200 && limite != null) {
     cuota = Math.min(cuota, Math.max(0, (retrib - limite) * IRPF.limiteSobreExceso));
   }
