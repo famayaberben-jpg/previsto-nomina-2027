@@ -96,7 +96,6 @@ export function calcularNominas(p) {
   const tabla = TABLAS_2026.niveles[p.nivel];
   const horas = clamp(num(p.horasSemana) || TABLAS_2026.jornadaSemanalHoras, 1, TABLAS_2026.jornadaSemanalHoras);
   const ratio = horas / TABLAS_2026.jornadaSemanalHoras;
-  const tiempoCompleto = horas >= TABLAS_2026.jornadaSemanalHoras;
 
   // --- Tablas 2027 (hipótesis) ---
   let salarioAnualFT = r2(tabla.salario * f);
@@ -184,10 +183,10 @@ export function calcularNominas(p) {
       l.salarioBase + prorrataExtraSS + l.idioma + l.otrosFijos + l.domingos + l.festivos +
       l.festivosEsp + l.nocturnidad + l.incentivos + l.vacaciones + l.transporte + l.teletrabajo;
     let baseCC = salarialCC;
-    if (tiempoCompleto) baseCC = Math.max(baseCC, baseMin);
+    baseCC = Math.max(baseCC, r2(baseMin * ratio));
     baseCC = Math.min(baseCC, baseMax);
     baseCC = r2(baseCC);
-    const baseAT = r2(baseCC + l.horasExtra);
+    const baseAT = r2(Math.min(baseCC + l.horasExtra, baseMax));
 
     const ss = {
       cc: r2((baseCC * SS.contingenciasComunes) / 100),
