@@ -145,6 +145,7 @@ export function perfilPorDefecto() {
     hijos: 0,
     hijosMenores3: 0,
     discapacidad: 0,
+    otrasRentas: 0, // rentas no exentas distintas del trabajo para el umbral fiscal de 2027
     tipoIrpfManual: "",
     supuestos: {
       incrementoConvenio: 3.5,
