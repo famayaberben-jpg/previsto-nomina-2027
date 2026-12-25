@@ -138,7 +138,27 @@ test("la base AT/EP respeta el tope máximo aunque haya horas extra", () => {
   assert.equal(r.meses[0].baseAT, r.baseMax);
 });
 
-test("tipo IRPF manual sustituye al calculado", () => {
+
+test("deducción IRPF 2027: SMI anual queda sin retención si cumple requisitos", () => {
+  const p = base();
+  p.supuestos.smi14 = 1286;
+  p.supuestos.garantiaSMI = true;
+  const r = calcularNominas(p);
+  assert.equal(r.t27.salarioAnual, 18004);
+  assert.equal(r.tipoIRPFCalculado, 0);
+  assert.equal(r.irpfDetalle.deduccionTrabajo2027, 1033.58);
+});
+
+test("otras rentas superiores a 6.500 € impiden aplicar deducción IRPF 2027", () => {
+  const p = base();
+  p.supuestos.smi14 = 1286;
+  p.supuestos.garantiaSMI = true;
+  p.otrasRentas = 6501;
+  const r = calcularNominas(p);
+  assert.equal(r.irpfDetalle.deduccionTrabajo2027, 0);
+  assert.ok(r.tipoIRPFCalculado > 0);
+});
+\ntest("tipo IRPF manual sustituye al calculado", () => {
   const p = base();
   p.tipoIrpfManual = "10";
   const r = calcularNominas(p);
