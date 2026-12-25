@@ -158,7 +158,8 @@ test("otras rentas superiores a 6.500 € impiden aplicar deducción IRPF 2027",
   assert.equal(r.irpfDetalle.deduccionTrabajo2027, 0);
   assert.ok(r.tipoIRPFCalculado > 0);
 });
-\ntest("tipo IRPF manual sustituye al calculado", () => {
+
+test("tipo IRPF manual sustituye al calculado", () => {
   const p = base();
   p.tipoIrpfManual = "10";
   const r = calcularNominas(p);
