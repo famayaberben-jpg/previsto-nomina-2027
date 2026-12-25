@@ -97,6 +97,7 @@ test("recargos y pluses variables se devengan y cotizan", () => {
 test("alta a mitad de año: pagas extra proporcionales y meses inactivos a cero", () => {
   const p = base();
   p.mesInicio = 4; // abril
+  p.pagasProrrateadas = false; // este caso prueba expresamente el sistema alternativo de extras separadas
   const r = calcularNominas(p);
   assert.equal(r.meses[0].activo, false);
   assert.equal(r.meses[0].liquido, 0);
