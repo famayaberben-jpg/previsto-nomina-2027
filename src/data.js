@@ -137,7 +137,7 @@ export function perfilPorDefecto() {
     horasJornadaRecargos: 0, // 0 = automático
     grupoCot: 7,
     contrato: "indefinido",
-    pagasProrrateadas: false,
+    pagasProrrateadas: true,
     mesInicio: 1,
     mesFin: 12,
     idioma: false,
