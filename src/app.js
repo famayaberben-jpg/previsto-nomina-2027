@@ -281,8 +281,8 @@ function renderNomina(r) {
   if (l.horasExtra > 0) dev += filaDev("Horas extraordinarias", l.horasExtra, heDet.join(" · "));
   if (l.incentivos > 0) dev += filaDev("Incentivos y variables", l.incentivos);
   if (l.vacaciones > 0) dev += filaDev("Retribución de vacaciones 2026", l.vacaciones, "Art. 52 del convenio");
-  if (l.transporte > 0) dev += filaDev("Plus de transporte", l.transporte, `${v.diasTransporte} × ${nf.format(t.transporteDia)} € · extrasalarial`);
-  if (l.teletrabajo > 0) dev += filaDev("Compensación por teletrabajo", l.teletrabajo, `${v.diasTeletrabajo} × ${nf.format(t.teletrabajoDia)} € · no cotiza ni tributa`);
+  if (l.transporte > 0) dev += filaDev("Plus de transporte", l.transporte, `${v.diasTransporte} × ${nf.format(t.transporteDia)} € · art. 53; incluido en bases y retención`);
+  if (l.teletrabajo > 0) dev += filaDev("Compensación de gastos de trabajo a distancia", l.teletrabajo, `${v.diasTeletrabajo} × ${nf.format(t.teletrabajoDia)} € · art. 19.9; incluida en bases y retención (criterio prudente)`);
 
   const s = m.ss;
   let ded = filaDed("Contingencias comunes", s.cc, `${pct(SS.contingenciasComunes)} s/ ${eur(m.baseCC)}`);
