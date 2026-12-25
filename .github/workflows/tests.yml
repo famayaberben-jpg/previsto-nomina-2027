@@ -15,3 +15,5 @@ jobs:
         with:
           node-version: 22
       - run: npm test
+
+# Validación de regresión de las correcciones de nómina 2027.
