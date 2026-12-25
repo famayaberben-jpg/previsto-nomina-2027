@@ -119,6 +119,25 @@ test("transporte y compensación de teletrabajo se incluyen en las bases y en la
   assert.equal(m.baseIRPF, m.tributable);
 });
 
+
+test("base mínima de cotización proporcional en jornada parcial", () => {
+  const p = base();
+  p.horasSemana = 30;
+  const r = calcularNominas(p);
+  assert.ok(r.meses[0].baseCC >= r.baseMin * (30 / 39) - 0.01);
+});
+
+test("la base AT/EP respeta el tope máximo aunque haya horas extra", () => {
+  const p = base();
+  p.nivel = 1;
+  p.grupoCot = 1;
+  p.otrosFijos = 10000;
+  p.meses[0].heDiurna = 20;
+  const r = calcularNominas(p);
+  assert.equal(r.meses[0].baseCC, r.baseMax);
+  assert.equal(r.meses[0].baseAT, r.baseMax);
+});
+
 test("tipo IRPF manual sustituye al calculado", () => {
   const p = base();
   p.tipoIrpfManual = "10";
