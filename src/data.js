@@ -1,6 +1,6 @@
 // Datos normativos y de convenio usados por el simulador.
-// Todas las cifras marcadas "2026" proceden de textos oficiales ya publicados;
-// las de 2027 son HIPÓTESIS editables en la pestaña "Supuestos".
+// Las tablas salariales de convenio de 2026 proceden del BOE. Para 2027, SMI y bases máximas
+// se actualizan con normas oficiales; la subida del convenio y otros escenarios siguen siendo hipótesis editables.
 
 export const MESES = [
   "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio",
