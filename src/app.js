@@ -335,12 +335,12 @@ function renderSupuestos(r) {
 
   const f = 1 + state.supuestos.incrementoConvenio / 100;
   const smiAnual = state.supuestos.smi14 * 14;
-  $("#t-tablas").innerHTML = `<thead><tr><th scope="col">Nivel</th><th scope="col" class="n">2026 (BOE)</th><th scope="col" class="n">2027 (previsión)</th><th scope="col" class="n">Mes (÷14)</th></tr></thead><tbody>${
+  $("#t-tablas").innerHTML = `<thead><tr><th scope="col">Nivel</th><th scope="col" class="n">2026 (BOE)</th><th scope="col" class="n">2027 (previsión)</th><th scope="col" class="n">Mes (÷12)</th></tr></thead><tbody>${
     Object.entries(TABLAS_2026.niveles).map(([n, x]) => {
       let a27 = r2(x.salario * f);
       const sube = state.supuestos.garantiaSMI && a27 < smiAnual;
       if (sube) a27 = r2(smiAnual);
-      return `<tr class="${Number(n) === state.nivel ? "sel" : ""}"><th scope="row" style="white-space:normal">${n} · ${esc(x.nombre.split(" (")[0])}</th><td class="n">${nf.format(x.salario)}</td><td class="n">${nf.format(a27)}${sube ? " *" : ""}</td><td class="n">${nf.format(a27 / 14)}</td></tr>`;
+      return `<tr class="${Number(n) === state.nivel ? "sel" : ""}"><th scope="row" style="white-space:normal">${n} · ${esc(x.nombre.split(" (")[0])}</th><td class="n">${nf.format(x.salario)}</td><td class="n">${nf.format(a27)}${sube ? " *" : ""}</td><td class="n">${nf.format(a27 / 12)}</td></tr>`;
     }).join("")}</tbody>`;
   for (const b of $$("#presets button")) b.classList.toggle("on", Number(b.dataset.inc) === Number(state.supuestos.incrementoConvenio));
 }
