@@ -53,7 +53,7 @@ export const SS = {
   desempleoTemporal: 1.6,
   formacionProfesional: 0.1,
   horasExtra: 4.7,
-  // Bases 2026 (Orden PJC/297/2026). Las mínimas 2027 se actualizan por RDL 46/2026; el tope máximo se incorpora como supuesto vigente 2027.
+  // Bases 2026 (Orden PJC/297/2026). Las mínimas 2027 se actualizan por RDL 46/2026; el tope máximo es una estimación editable pendiente de la orden anual definitiva.
   baseMaxima2026: 5101.2,
   basesMinimas2026: { 1: 1989.3, 2: 1649.7, 3: 1435.2, 4: 1424.4, 5: 1424.4, 6: 1424.4, 7: 1424.4 },
   smi2026Mensual14: 1221,
