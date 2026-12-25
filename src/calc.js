@@ -152,7 +152,6 @@ export function calcularNominas(p) {
   const prorrataExtraSS = prorrata ? 0 : r2((extraJun + extraDic) / mesesActivos);
 
   const { min: baseMin, max: baseMax } = basesCotizacion2027(sup, num(p.grupoCot));
-  const transporteExentoSS = r2((SS.ipremMensual * SS.transporteExentoPctIprem) / 100);
   const desempleoPct = p.contrato === "temporal" ? SS.desempleoTemporal : SS.desempleoIndefinido;
 
   const meses = [];
@@ -181,10 +180,9 @@ export function calcularNominas(p) {
     l.teletrabajo = r2(num(v.diasTeletrabajo) * t27.teletrabajoDia);
 
     // Bases de cotización (las pagas extra siempre se prorratean en la base mensual).
-    const transporteExceso = Math.max(0, l.transporte - transporteExentoSS);
     const salarialCC =
       l.salarioBase + prorrataExtraSS + l.idioma + l.otrosFijos + l.domingos + l.festivos +
-      l.festivosEsp + l.nocturnidad + l.incentivos + l.vacaciones + transporteExceso;
+      l.festivosEsp + l.nocturnidad + l.incentivos + l.vacaciones + l.transporte + l.teletrabajo;
     let baseCC = salarialCC;
     if (tiempoCompleto) baseCC = Math.max(baseCC, baseMin);
     baseCC = Math.min(baseCC, baseMax);
@@ -202,12 +200,12 @@ export function calcularNominas(p) {
 
     const tributable = r2(
       l.salarioBase + l.pagaExtra + l.idioma + l.otrosFijos + l.domingos + l.festivos + l.festivosEsp +
-      l.nocturnidad + l.incentivos + l.vacaciones + l.horasExtra + l.transporte,
+      l.nocturnidad + l.incentivos + l.vacaciones + l.horasExtra + l.transporte + l.teletrabajo,
     );
     const totalDevengado = r2(tributable + l.teletrabajo);
     meses.push({
       mes: m + 1, activo: true, lineas: l, baseCC, baseAT, ss, totalSS, tributable, totalDevengado,
-      bases: { transporteExceso },
+      bases: {},
     });
   }
 
