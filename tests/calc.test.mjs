@@ -106,6 +106,19 @@ test("alta a mitad de año: pagas extra proporcionales y meses inactivos a cero"
   assert.equal(r.meses[11].lineas.pagaExtra, r2(17139.58 / 14));
 });
 
+
+test("transporte y compensación de teletrabajo se incluyen en las bases y en la retención", () => {
+  const p = base();
+  p.meses[0].diasTransporte = 5;
+  p.meses[0].diasTeletrabajo = 10;
+  const r = calcularNominas(p);
+  const m = r.meses[0];
+  const l = m.lineas;
+  assert.ok(m.baseCC >= l.salarioBase + l.transporte + l.teletrabajo);
+  assert.equal(m.tributable, r2(l.salarioBase + l.transporte + l.teletrabajo));
+  assert.equal(m.baseIRPF, m.tributable);
+});
+
 test("tipo IRPF manual sustituye al calculado", () => {
   const p = base();
   p.tipoIrpfManual = "10";
