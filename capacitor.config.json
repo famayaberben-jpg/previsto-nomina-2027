@@ -1,0 +1,6 @@
+{
+  "appId": "es.previstonomina.app",
+  "appName": "Previsto Nómina 2027",
+  "webDir": "www",
+  "bundledWebRuntime": false
+}
